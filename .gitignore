@@ -1,0 +1,16 @@
+node_modules
+.next
+.data
+.env
+.env.*
+!.env.example
+next-env.d.ts
+*.tsbuildinfo
+test-results
+playwright-report
+
+# Csak ezen a gépen érvényes beállítás
+.claude
+
+# Képernyőképek mások oldalairól, csak helyben
+docs/kutatas

@@ -1,0 +1,75 @@
+/* ---------- Tisztuló autó: rögzített nyitókép, a görgetés mossa le a kocsit ---------- */
+.tisztulo {
+  /* Mind a képernyőmagasság százalékában. */
+  --mosas: 260; /* ennyi görgetés alatt tisztul le */
+  --raall: 14; /* a tiszta autó ennyi ideig áll, mielőtt a következő rész rácsúszik */
+  --atfed: 38; /* ennyit csúszik rá a következő rész a még álló képre */
+  --kep-sz: min(114vw, 74svh);
+  position: relative; height: calc((100 + var(--mosas) + var(--raall) + var(--atfed)) * 1svh);
+}
+.tisztulo-szin {
+  position: sticky; top: 0; height: 100svh; min-height: 540px; overflow: hidden; isolation: isolate; display: grid;
+  background: var(--fekete);
+}
+.tisztulo-auto { position: absolute; z-index: -1; width: var(--kep-sz); aspect-ratio: 1020 / 560; left: 50%; top: 50%; translate: -50% -50%; pointer-events: none; }
+/* Kevés fény a padlón, hogy a kocsi álljon valamin: a körülötte lévő műhely fekete marad. */
+.tisztulo-auto::before { content: ""; position: absolute; inset: 44% -6% -12%; background: radial-gradient(closest-side, #2b2d30, #1b1c1e 45%, transparent); }
+.tisztulo-auto picture, .tisztulo-auto img, .tisztulo-auto canvas { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; }
+.tisztulo-auto canvas { opacity: 0; }
+/* Amíg a vászon nem kész, a koszos kép látszik; utána csak a vászon, hogy az árnyék ne duplázódjon. */
+.tisztulo:not([data-allapot]) .tisztulo-tiszta { opacity: 0; }
+.tisztulo[data-allapot=el] picture { opacity: 0; }
+.tisztulo[data-allapot=el] canvas { opacity: 1; }
+.tisztulo[data-allapot=all] { height: auto; }
+.tisztulo[data-allapot=all] .tisztulo-koszos, .tisztulo[data-allapot=all] .tisztulo-jegyzet { display: none; }
+.tisztulo-szoveg { display: grid; grid-template-rows: auto 1fr auto; gap: 16px; padding: 92px var(--m) calc(46px + env(safe-area-inset-bottom)); pointer-events: none; }
+.tisztulo-szoveg > h1 { font-size: clamp(2.375rem, 1.2rem + 5vw, 3.75rem); line-height: 1; max-width: 8.4em; }
+.tisztulo-szoveg > p { grid-row: 2; align-self: end; max-width: 25em; font-size: clamp(1.0625rem, 1rem + .4vw, 1.3125rem); line-height: 1.4; }
+.tisztulo-szoveg > .gombok { grid-row: 3; }
+.tisztulo-szoveg a { pointer-events: auto; }
+.tisztulo .gombok .gomb:first-child { flex: 2 1 auto; }
+.tisztulo .gombok .csak-mobil { flex: 1 1 auto; }
+.tisztulo-jegyzet { position: absolute; left: var(--m); right: var(--m); bottom: calc(14px + env(safe-area-inset-bottom)); max-width: none; color: var(--halk); font-size: .875rem; line-height: 1.35; }
+@media (min-width: 768px) { .tisztulo .gombok .gomb:first-child { flex: none; } }
+@media (min-width: 900px) {
+  .tisztulo { --mosas: 340; --kep-sz: min(76vw, 142svh); }
+  .tisztulo-auto { left: auto; right: max(-2vw, calc((100vw - 1700px) * .18)); top: 56%; translate: 0 -50%; }
+  .tisztulo-szoveg { padding-block: 128px 52px; gap: 24px; }
+  .tisztulo-szoveg > h1 { max-width: 6.4em; font-size: clamp(2.75rem, 1rem + 3.3vw, 5.25rem); }
+  .tisztulo-szoveg > p { max-width: 17em; }
+  .tisztulo .gomb { min-height: 60px; padding-inline: 32px; }
+  .tisztulo-jegyzet { left: auto; bottom: 20px; }
+}
+@media (prefers-reduced-motion: reduce) { .tisztulo { height: auto; } .tisztulo .tisztulo-tiszta { opacity: 1 !important; } .tisztulo-koszos, .tisztulo-auto canvas, .tisztulo-jegyzet { display: none; } }
+
+/* ---------- Polírozás: a tábla rácsúszik a nyitókép alsó szélére ---------- */
+.polir { --racsuszik: 0svh; position: relative; z-index: 2; display: grid; gap: 32px; }
+.polir::before { content: ""; position: absolute; inset: min(24vw, var(--racsuszik)) 0 0; background: var(--fekete); z-index: -1; }
+.tisztulo + .polir { --racsuszik: 38svh; margin-top: calc(var(--racsuszik) * -1); }
+/* Álló nyitóképnél nem csúszik rá: ott a foglalás gombját takarná. */
+.tisztulo[data-allapot=all] + .polir { --racsuszik: 0svh; padding-top: 48px; }
+@media (prefers-reduced-motion: reduce) { .tisztulo + .polir { --racsuszik: 0svh; padding-top: 48px; } }
+.polir-kep { --p: 50; position: relative; margin-inline: var(--m); aspect-ratio: 4 / 3; overflow: hidden; background: var(--muhely); cursor: ew-resize; touch-action: pan-y; user-select: none; -webkit-user-select: none; }
+.polir-kep img { width: 100%; height: 100%; object-fit: cover; }
+.polir-kep picture { position: absolute; inset: 0; }
+.polir-karcos { position: absolute; inset: 0; clip-path: inset(0 calc((100 - var(--p)) * 1%) 0 0); }
+.polir-cimke, .polir-illusztracio { position: absolute; pointer-events: none; background: var(--fekete); border-radius: 4px; }
+.polir-cimke { bottom: 12px; padding: 4px 10px; font-weight: 700; font-size: var(--f16); }
+.polir-cimke.bal { left: 12px; } .polir-cimke.jobb { right: 12px; }
+.polir-illusztracio { top: 12px; right: 12px; padding: 3px 8px; font-size: .875rem; color: var(--halk); }
+.polir-lampa { position: absolute; inset: 0; }
+.polir-cso { position: absolute; inset-block: -10px; left: clamp(0px, calc(var(--p) * 1% - 2px), calc(100% - 4px)); width: 4px; background: var(--lampa); box-shadow: 0 0 10px 1px rgb(255 246 224 / .5); }
+.polir-fogo { position: absolute; left: clamp(4px, calc(var(--p) * 1% - 23px), calc(100% - 50px)); top: calc(50% - 38px); width: 46px; height: 76px; display: grid; place-content: center; gap: 6px; padding: 0; background: var(--muhely); border: 2px solid #55595d; border-radius: 9px; cursor: ew-resize; touch-action: none; }
+.polir-fogo span { width: 18px; height: 2px; background: var(--halk); }
+.polir-fogo:hover { border-color: var(--halk); }
+.polir-sugo { position: absolute; left: calc(var(--p) * 1% + 34px); top: calc(50% - 17px); white-space: nowrap; font-size: var(--f16); font-weight: 650; padding: 4px 10px; background: var(--fekete); border-radius: 4px; pointer-events: none; }
+.polir-szoveg { display: grid; gap: 18px; justify-items: start; align-content: end; padding-inline: var(--m); }
+.polir-szoveg h2 { max-width: 11em; }
+.polir-szoveg p { max-width: 30em; color: var(--halk); }
+.polir-szoveg .gomb { margin-top: 8px; }
+@media (min-width: 900px) {
+  .polir { grid-template-columns: minmax(0, 5fr) minmax(0, 8fr); gap: clamp(32px, 5vw, 88px); padding-right: var(--m); }
+  .polir::before { inset-block-start: var(--racsuszik); }
+  .polir-kep { order: 2; margin-inline: 0; }
+  .polir-szoveg { padding-right: 0; padding-top: calc(var(--racsuszik) + 40px); align-content: start; }
+}

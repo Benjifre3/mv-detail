@@ -1,0 +1,92 @@
+:root {
+  --fekete: #0a0a0b;
+  --muhely: #161719;
+  --vonal: #2a2c2f;
+  --szoveg: #f2f3f1;
+  --halk: #a3a7ab;
+  /* Csak a fénycső és a kijelölt nap, időpont. */
+  --lampa: #fff6e0;
+  /* Csak a kurzor nyoma. */
+  --burgundi: #98142f;
+
+  --m: 20px;
+  --cim: var(--font-cim), "Arial Black", Arial, sans-serif;
+  --f16: 1rem;
+  --f18: 1.125rem;
+  --f22: 1.375rem;
+  --f30: clamp(1.5rem, 1.25rem + 1vw, 1.875rem);
+  --f44: clamp(2rem, 1.4rem + 2.5vw, 2.75rem);
+  --f64: clamp(2.5rem, 1.5rem + 4vw, 4rem);
+  --f104: clamp(2.875rem, 1.4rem + 6.2vw, 6.5rem);
+  --r: 6px;
+}
+@media (min-width: 700px) { :root { --m: 40px; } }
+@media (min-width: 1100px) { :root { --m: 72px; } }
+
+*, *::before, *::after { box-sizing: border-box; }
+* { margin: 0; }
+html { background: var(--fekete); color-scheme: dark; -webkit-text-size-adjust: 100%; scroll-padding-top: 24px; }
+body {
+  background: var(--fekete); color: var(--szoveg);
+  font: 400 var(--f18)/1.55 var(--font-szoveg), Arial, sans-serif;
+  min-height: 100dvh; overflow-wrap: break-word;
+}
+img { display: block; max-width: 100%; height: auto; }
+a { color: inherit; text-underline-offset: .2em; text-decoration-thickness: 1px; }
+a:hover { text-decoration-thickness: 2px; }
+button, input, select, textarea { font: inherit; color: inherit; letter-spacing: inherit; }
+button { cursor: pointer; }
+ul, ol { padding: 0; list-style: none; }
+h1, h2, h3 { font-family: var(--cim); font-weight: 850; letter-spacing: -.025em; line-height: 1.04; text-wrap: balance; }
+h1 { font-size: var(--f64); }
+h2 { font-size: var(--f44); }
+h3 { font-size: var(--f22); font-weight: 750; letter-spacing: -.01em; line-height: 1.2; }
+p { max-width: 62ch; text-wrap: pretty; }
+:focus-visible { outline: 3px solid var(--szoveg); outline-offset: 3px; border-radius: 2px; }
+
+.halk { color: var(--halk); }
+.szam { font-variant-numeric: tabular-nums lining-nums; }
+.csak-olvaso { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.ugras { position: absolute; left: var(--m); top: -100px; z-index: 50; background: var(--szoveg); color: var(--fekete); padding: 12px 18px; border-radius: var(--r); }
+.ugras:focus { top: 12px; }
+
+.gomb {
+  display: inline-flex; align-items: center; justify-content: center; min-height: 52px; padding: 12px 24px;
+  border: 2px solid var(--szoveg); border-radius: var(--r); background: var(--szoveg); color: var(--fekete);
+  font-weight: 700; font-size: var(--f18); line-height: 1.2; text-align: center; text-decoration: none; transition: transform .08s;
+}
+.gomb:hover { background: #fff; border-color: #fff; }
+.gomb:active { transform: translateY(2px); }
+.gomb.vonalas { background: transparent; color: var(--szoveg); border-color: var(--halk); }
+.gomb.vonalas:hover { border-color: var(--szoveg); }
+.gomb.kicsi { min-height: 44px; padding: 8px 16px; font-size: var(--f16); }
+.gomb:disabled { background: var(--muhely); border-color: var(--vonal); color: var(--halk); cursor: not-allowed; }
+.gombok { display: flex; flex-wrap: wrap; gap: 12px; }
+
+.minta {
+  display: inline-block; padding: 1px 7px 2px; border: 1px solid currentColor; border-radius: 3px;
+  color: var(--halk); font: 700 .8125rem/1.35 var(--font-szoveg), Arial, sans-serif; letter-spacing: 0; vertical-align: .12em; white-space: nowrap;
+}
+
+/* Mezők: minden űrlap közös alapja */
+.mezo { display: grid; gap: 8px; }
+.mezo > label, .mezo > legend { font-weight: 650; }
+.mezo .segit { color: var(--halk); font-size: var(--f16); }
+input:not([type=checkbox], [type=radio], [type=file]), select, textarea {
+  width: 100%; min-height: 52px; padding: 12px 14px; background: var(--muhely);
+  border: 1px solid #7c8186; border-radius: var(--r); font-size: var(--f18);
+}
+textarea { min-height: 112px; resize: vertical; }
+input::placeholder, textarea::placeholder { color: var(--halk); opacity: 1; }
+input[aria-invalid=true], textarea[aria-invalid=true] { border-color: var(--szoveg); border-left-width: 6px; }
+input[type=checkbox], input[type=radio] { width: 22px; height: 22px; accent-color: var(--szoveg); flex: none; }
+.hiba { border-left: 6px solid var(--szoveg); padding: 2px 0 2px 14px; font-weight: 650; }
+.pipa { display: flex; gap: 12px; align-items: flex-start; }
+.pipa input { margin-top: 3px; }
+.mezes { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+}
+
+.rejtett { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
