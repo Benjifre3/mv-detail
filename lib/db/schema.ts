@@ -109,4 +109,6 @@ CREATE TABLE mail_log (
 );
 `,
   },
+  // A kép nem valódi állapotot mutat (például utólag került rá a kosz): a felirat ezt kiírja.
+  { id: 2, sql: "ALTER TABLE media ADD COLUMN illustration boolean NOT NULL DEFAULT false" },
 ];

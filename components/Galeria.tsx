@@ -1,9 +1,7 @@
 "use client";
 import Image from "next/image";
 import { useCallback, useRef, useState } from "react";
-import type { Media } from "@/lib/types";
-
-const label = { elotte: "Előtte", utana: "Utána", reszlet: "Részlet" } as const;
+import { kepFelirat, type Media } from "@/lib/types";
 
 /** Nagy képek, koppintásra teljes képernyőn. Lapozás ujjal (natív görgetés), nyilakkal és gombbal. */
 export function Galeria({ kepek }: { kepek: Media[] }) {
@@ -27,12 +25,12 @@ export function Galeria({ kepek }: { kepek: Media[] }) {
     <>
       <div className={`galeria${upright ? " galeria-allo" : ""}`}>
         {kepek.map((m, n) => (
-          <button key={m.id} type="button" aria-label={`${label[m.role]}, megnyitás teljes képernyőn: ${m.alt}`}
+          <button key={m.id} type="button" aria-label={`${kepFelirat(m)}, megnyitás teljes képernyőn: ${m.alt}`}
             onClick={() => { dialog.current?.showModal(); go(n, false); }}>
             <span className="foto">
               <Image src={`/media/${m.id}`} alt={m.alt} width={m.width} height={m.height} quality={80} priority={n === 0}
                 sizes={upright ? "(min-width: 700px) 50vw, 100vw" : "100vw"} />
-              <span className="foto-felirat">{label[m.role]}</span>
+              <span className="foto-felirat">{kepFelirat(m)}</span>
             </span>
           </button>
         ))}
@@ -55,7 +53,7 @@ export function Galeria({ kepek }: { kepek: Media[] }) {
           ))}
         </div>
         <div className="nagykep-sav nagykep-fent">
-          <p aria-live="polite">{label[kepek[i].role]}, {i + 1} / {kepek.length}</p>
+          <p aria-live="polite">{kepFelirat(kepek[i])}, {i + 1} / {kepek.length}</p>
           <button type="button" className="gomb vonalas kicsi" onClick={() => dialog.current?.close()} autoFocus>Bezárás</button>
         </div>
         {kepek.length > 1 ? (

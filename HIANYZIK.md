@@ -39,13 +39,11 @@ Ezek most mintaértékek. Az adminban átírhatók.
 ## 3. Képek és logók
 - [ ] **Nyitókép:** a kék Subaru BRZ eredeti, legalább 2560 képpont széles fotója. A mostani az M Glow Instagram-videójának egy kockája (1276 képpont széles), mert az MV Detail oldalain nincs kívülről fotózott autó. A rendszám ki van takarva. Kérdezd meg az autó tulajdonosát is, hogy szerepelhet-e.
 - [ ] **Polírozás képpárja:** egy motorháztető polírozás előtt és után, állványról, ugyanabból a szögből, ugyanazzal a lámpával. Most Geminivel készült kép van ott, „Illusztráció” felirattal.
-- [ ] **Lámpás kép:** a BMW-belső eredeti felbontásban. A mostani a jelenlegi oldalról származik, kis felbontású.
-- [ ] **Előtte-utána pár a nyitóképhez:** állványról, ugyanabból a szögből, ugyanazzal a nagyítással. A mostani kettő nem fedi egymást, ezért a fény egyetlen fotón siklik végig.
 - [ ] **Eredeti felbontású képek** minden munkához, a `content/referenciak` mappába vagy az adminba:
 
 | Munka | Mi van meg | Ellenőrizni |
 |---|---|---|
-| BMW, világos bőr belső | előtte és utána a mostani oldalról | pontos típus, ugyanaz-e, mint az Instagramon lévő BMW világos bőr hátsó üléssel |
+| BMW, világos bőr belső | utána kép 900 képpont szélesen, az előtte illusztráció (a valódi, más szögből készült előtte is megvan) | pontos típus, ugyanaz-e, mint az Instagramon lévő BMW világos bőr hátsó üléssel |
 | BMW i3, világos belső | semmi (az Instagramon van „előtte” kép) | típus, csomag |
 | BMW M3 belső | semmi | típus, csomag |
 | Škoda Octavia belső | semmi | típus, csomag |

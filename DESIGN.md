@@ -1,8 +1,8 @@
 # DESIGN: vizsgálólámpa a sötét műhelyben
 
-**Fő ötlet.** Az oldal sötét műhely, csak az autó van megvilágítva. A nyitóképen egy valódi autó áll a sötétben, koszosan, és görgetésre részről részre letisztul. Erre csúszik rá a polírozás táblája: karcos és polírozott motorháztető, húzható fénycsővel. Lejjebb, a munkák között egy függőleges fénycső húzható végig egy belső fotón: amerre elhalad, ott világos marad a kép.
+**Fő ötlet.** Az oldal sötét műhely, csak az autó van megvilágítva. A nyitóképen egy valódi autó áll a sötétben, koszosan, és görgetésre részről részre letisztul. Erre csúszik rá a polírozás táblája: karcos és polírozott motorháztető, húzható fénycsővel. Lejjebb a munkák sima előtte-utána párokban állnak, csúszka nélkül.
 
-**A képpár ellenőrzése.** A mostani oldal előtte-utána képei nem fedik egymást: más a kamera helye, és perspektíva-korrekció után is kb. 100 képponttal arrébb van az ülés. Ezért a lámpás kép egyetlen fotó (az „utána”), sötétben és lámpafényben. Nem írjuk rá, hogy „előtte”, mert nem az. Azonos szögű képpárral a `par` mód bekapcsolható (`content/nyitokep`).
+**Előtte-utána.** A képpár mindig teljes magasságában látszik, levágás nélkül: a kép alja, az ülés és a szőnyeg mutatja meg a különbséget. Ha az „előtte” nem valódi fotó, a felirata „Előtte, illusztráció”.
 
 ## Színek
 | Név | Kód | Hol |
@@ -38,14 +38,14 @@ nyitókép             első munka           csomagok
 ```
 
 ## Mit vettünk át a kutatásból
-Képernyőképek: `docs/kutatas`.
+Képernyőképek: `docs/kutatas` (csak helyben, a repóban nincsenek benne).
 - **hyerqualitydetail.com:** a közeli fotó maga az érv. Nálunk a kép mellől a szövegtömb és az értékelőszalag is elmarad.
 - **ceramiccoattexas.com:** sötét fotón fehér szöveg megáll. A narancs csíkok csak zavarják.
 - **sydneydetailstudio.com.au:** minden szolgáltatás külön termék, saját gombbal. A görgetésre beúszó szakaszai viszont üresen maradtak a képernyőképen: ezért nálunk minden azonnal látszik.
 - **Obsidian:** szűrhető galéria, és a gomb már kiválasztott csomaggal nyitja a foglalást. A hat egyforma kis kép helyett nálunk egy munka egy teljes képernyőszélesség.
 
 ## Mozgás
-A nyitókép autóját a görgetés mossa le, visszafelé visszakoszolódik; csökkentett mozgásnál a tiszta autó áll ott. A munkák közötti fénycső egyszer végigmegy, amikor a kép a képernyőre ér, aztán a látogatóé. `prefers-reduced-motion` mellett áll. Minden más mozgás a látogató mozdulatára válaszol:
+A nyitókép autóját a görgetés mossa le, visszafelé visszakoszolódik; csökkentett mozgásnál a tiszta autó áll ott. Minden más mozgás a látogató mozdulatára válaszol:
 - **Menü:** a fénycső jobbról balra végigmegy, és mögötte marad a menü. Záráskor visszafelé.
 - **Nagy linkek (menü, kapcsolat):** a sorok szürkék, a lámpafény a betűkben, kis késéssel követi a kurzort, a betűk megfodrozódnak. Érintőn minden sor világos, koppintásra fodrozódik.
 - **Csomagtáblázat:** a kurzor sora és oszlopa világos marad, egy folyékony csepp ugrik pontról pontra. Az árlistában a többi csomag visszahúzódik.

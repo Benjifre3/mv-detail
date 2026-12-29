@@ -1,13 +1,12 @@
 import Image from "next/image";
 import Link from "next/link";
-import type { Media, Work } from "@/lib/types";
-import { roleLabel } from "@/lib/works";
+import { kepFelirat, type Media, type Work } from "@/lib/types";
 
 export function Foto({ m, sizes = "100vw", priority, felirat }: { m: Media; sizes?: string; priority?: boolean; felirat?: boolean }) {
   return (
     <span className="foto">
       <Image src={`/media/${m.id}`} alt={m.alt} width={m.width} height={m.height} sizes={sizes} quality={80} priority={priority} />
-      {felirat ? <span className="foto-felirat">{roleLabel[m.role]}</span> : null}
+      {felirat ? <span className="foto-felirat">{kepFelirat(m)}</span> : null}
     </span>
   );
 }

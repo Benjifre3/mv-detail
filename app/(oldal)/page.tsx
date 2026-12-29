@@ -1,9 +1,7 @@
 import Link from "next/link";
 import { Arlista } from "@/components/Arlista";
-import { Fenycso } from "@/components/Fenycso";
 import { Minta } from "@/components/Minta";
 import { MunkaKep } from "@/components/Munka";
-import { NyitoKep, parMod } from "@/components/NyitoKep";
 import { Polir } from "@/components/Polir";
 import { TisztuloAuto } from "@/components/TisztuloAuto";
 import { marka } from "@/config/marka";
@@ -55,8 +53,6 @@ export default async function Fooldal() {
 
       <section className="munkak" aria-labelledby="munkak">
         <div className="szakaszcim"><h2 id="munkak">Autók, amiket mi takarítottunk ki</h2><Link href="/referenciak">Összes referencia</Link></div>
-        <Fenycso kep={<NyitoKep />} elotte={parMod ? <NyitoKep role="elotte" /> : undefined} />
-        <p className="fenycso-alairas">Egy BMW világos bőr belseje, tisztítás után. Húzd végig rajta a lámpát.</p>
         {elso ? (
           <article className="munka">
             <MunkaKep w={elso} />

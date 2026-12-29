@@ -186,22 +186,20 @@ test("referenciakép feltöltése kitakarással, ár módosítása", async ({ pa
   await page.screenshot({ path: "test-results/kitakaras.png" });
 });
 
-test("fénycső és galéria billentyűzettel és ujjal", async ({ page }) => {
+test("a képpár teljes magasságban látszik, a galéria billentyűzettel és ujjal lapozható", async ({ page }) => {
   await page.goto("/");
-  const lamp = page.getByRole("slider", { name: /Vizsgálólámpa/ });
-  await lamp.focus();
-  await page.keyboard.press("Home");
-  await expect(lamp).toHaveAttribute("aria-valuenow", "100");
-  await page.keyboard.press("ArrowRight");
-  await expect(lamp).toHaveAttribute("aria-valuenow", "95");
-  await lamp.scrollIntoViewIfNeeded();
-  const b = (await lamp.boundingBox())!;
-  await page.mouse.move(b.x + 20, b.y + 40); await page.mouse.down(); await page.mouse.move(300, b.y + 40, { steps: 6 }); await page.mouse.up();
-  expect(Number(await lamp.getAttribute("aria-valuenow"))).toBeLessThan(30);
+  const par = page.locator(".munkak .kepsor-par .foto");
+  await expect(par).toHaveCount(2);
+  await expect(par.first()).toContainText("illusztráció");
+  // A kép alja nem vágódhat le: a megjelenített arány egyezik a fájléval.
+  for (const kep of await par.locator("img").all()) {
+    await kep.scrollIntoViewIfNeeded();
+    await expect.poll(() => kep.evaluate((k: HTMLImageElement) => (k.naturalWidth ? Math.abs(k.clientWidth / k.clientHeight - k.naturalWidth / k.naturalHeight) : 9))).toBeLessThan(0.01);
+  }
 
   await page.goto("/referenciak/bmw-vilagos-bor");
-  await page.getByRole("button", { name: /^Előtte, megnyitás/ }).click();
-  await expect(page.getByText("Előtte, 1 / 2")).toBeVisible();
+  await page.getByRole("button", { name: /^Előtte, illusztráció, megnyitás/ }).click();
+  await expect(page.getByText("Előtte, illusztráció, 1 / 2")).toBeVisible();
   // Lapozás közben a számláló nem ugorhat vissza az előző képre.
   const naplo = await page.evaluateHandle(() => { const p = document.querySelector(".nagykep-fent p")!, n: string[] = []; new MutationObserver(() => n.push(p.textContent!)).observe(p, { childList: true, characterData: true, subtree: true }); return n; });
   await page.keyboard.press("ArrowRight");
@@ -209,7 +207,7 @@ test("fénycső és galéria billentyűzettel és ujjal", async ({ page }) => {
   await expect(page.getByText("Utána, 2 / 2")).toBeVisible();
   expect((await naplo.jsonValue()).filter((t) => t.includes("1 / 2"))).toEqual([]);
   await page.locator(".nagykep-sor").evaluate((e) => e.scrollTo({ left: 0, behavior: "instant" }));
-  await expect(page.getByText("Előtte, 1 / 2")).toBeVisible();
+  await expect(page.getByText("Előtte, illusztráció, 1 / 2")).toBeVisible();
   await page.keyboard.press("Escape");
   await expect(page.locator("dialog[open]")).toHaveCount(0);
 });

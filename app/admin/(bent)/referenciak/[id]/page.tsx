@@ -7,7 +7,8 @@ import { Uzenet, type Q } from "@/components/admin/Uzenet";
 import { marka } from "@/config/marka";
 import { adminDb } from "@/lib/auth";
 import { getPackages } from "@/lib/settings";
-import { getWorks, roleLabel } from "@/lib/works";
+import { kepFelirat } from "@/lib/types";
+import { getWorks } from "@/lib/works";
 import { kepTorol, munkaMent, munkaTorol } from "../../../actions";
 
 export default async function AdminMunka({ params, searchParams }: { params: Promise<{ id: string }>; searchParams: Q }) {
@@ -22,7 +23,7 @@ export default async function AdminMunka({ params, searchParams }: { params: Pro
       <h1>{w?.title ?? "Új munka"}</h1>
       {w ? <p><Link href={`/referenciak/${w.slug}`}>Megnézem az oldalon</Link></p> : <p className="halk">Előbb mentsd el, utána tölthetsz fel képet.</p>}
       {w?.media.length ? <ul className="admin-kepek">{w.media.map((m) => (
-        <li key={m.id}><Image src={`/media/${m.id}`} alt={m.alt} width={m.width} height={m.height} sizes="300px" quality={70} /><p>{roleLabel[m.role]}</p>
+        <li key={m.id}><Image src={`/media/${m.id}`} alt={m.alt} width={m.width} height={m.height} sizes="300px" quality={70} /><p>{kepFelirat(m)}</p>
           <details className="kerdes"><summary className="gomb vonalas kicsi">Törlés</summary><form action={kepTorol}><input type="hidden" name="id" value={w.id} /><input type="hidden" name="kepId" value={m.id} /><p>Végleg törlöd?</p><Kuld className="gomb kicsi">Törlöm</Kuld></form></details></li>
       ))}</ul> : null}
       {w ? <KepFeltolto id={w.id} /> : null}

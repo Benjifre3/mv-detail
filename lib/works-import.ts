@@ -14,6 +14,8 @@ const file = z.object({
   leirasok: z.record(z.string(), z.string()).default({}),
   /** Kép neve -> kitakarandó téglalapok (rendszám, arc): [x, y, szélesség, magasság], 0 és 1 közötti arányban */
   takaras: z.record(z.string(), z.array(box)).default({}),
+  /** Azok a képek, amelyek nem valódi állapotot mutatnak. A feliratukban ott áll, hogy illusztráció. */
+  illusztracio: z.array(z.string()).default([]),
 });
 
 export const worksDir = () => path.join(process.cwd(), "content", "referenciak");
@@ -46,8 +48,8 @@ export async function importWorks(sql: Sql): Promise<{ works: number; images: nu
       const masks: Box[] = (f.takaras[name] ?? []).map(([x, y, w, h]) => ({ x, y, w, h }));
       const img = await normalizeImage(await readFile(path.join(dir, name)), 2880, 88, masks);
       const alt = f.leirasok[name] ?? `${f.cim}, ${role === "elotte" ? "előtte" : role === "utana" ? "utána" : "részlet"}`;
-      await sql.query("INSERT INTO media (work_id,role,alt,width,height,data,sort) VALUES ($1,$2,$3,$4,$5,$6,$7)",
-        [id, role, alt, img.width, img.height, img.data, i]);
+      await sql.query("INSERT INTO media (work_id,role,alt,width,height,data,sort,illustration) VALUES ($1,$2,$3,$4,$5,$6,$7,$8)",
+        [id, role, alt, img.width, img.height, img.data, i, f.illusztracio.includes(name)]);
       images++;
     }
   }

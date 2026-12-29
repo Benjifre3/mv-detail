@@ -9,9 +9,8 @@ export async function getWorks(sql: Sql, o: { kind?: Kind; featured?: boolean; s
     [o.kind ?? null, o.featured ? true : null, o.slug ?? null, o.id ?? null, o.all ?? false]);
   if (!works.length) return [];
   const media = await sql.query<Media & { work_id: string }>(
-    `SELECT id,work_id,role,alt,width,height FROM media WHERE work_id = ANY($1::uuid[]) ORDER BY CASE role WHEN 'elotte' THEN 0 WHEN 'utana' THEN 1 ELSE 2 END, sort`,
+    `SELECT id,work_id,role,alt,width,height,illustration FROM media WHERE work_id = ANY($1::uuid[]) ORDER BY CASE role WHEN 'elotte' THEN 0 WHEN 'utana' THEN 1 ELSE 2 END, sort`,
     [`{${works.map((w) => w.id).join(",")}}`]);
   return works.map((w) => ({ ...w, media: media.filter((m) => m.work_id === w.id) }));
 }
-export const roleLabel = { elotte: "Előtte", utana: "Utána", reszlet: "Részlet" } as const;
 export const wantUrl = (w: Work) => `/idopontfoglalas?${new URLSearchParams({ ...(w.package_id ? { csomag: w.package_id } : {}), munka: w.slug })}`;

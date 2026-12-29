@@ -61,39 +61,15 @@
 @media (prefers-reduced-motion: reduce) { .fenysor a:hover .fs-szo { --alap: var(--szoveg); } }
 @media (forced-colors: active) { .fenysor .fs-szo { background: none; -webkit-text-fill-color: currentColor; } }
 
-/* ---------- Fénycső a munkák között ---------- */
-@property --x { syntax: "<number>"; inherits: true; initial-value: 40; }
-@keyframes pasztazas { 0% { --x: 100; } 68% { --x: 0; } 100% { --x: var(--allas); } }
-.fenycso {
-  --allas: 38; --x: var(--allas);
-  position: relative; isolation: isolate; overflow: hidden; height: min(125vw, 82svh); touch-action: pan-y; cursor: ew-resize; user-select: none; -webkit-user-select: none;
-}
-.fenycso-var { --x: 100; }
-.fenycso-fut { animation: pasztazas 3.6s cubic-bezier(.45, .05, .35, 1) .2s both; }
-@media (min-width: 600px) { .fenycso { --allas: 58; } }
-@media (orientation: landscape) { .fenycso { height: min(56vw, 88svh); min-height: 340px; } }
-.fenycso-alairas { padding: 14px var(--m) 72px; color: var(--halk); }
-.fenycso > div:not(.fenycso-lampa) { position: absolute; inset: 0; pointer-events: none; }
-.fenycso-kep { z-index: -3; }
-.fenycso-kep img { width: 100%; height: 100%; object-fit: cover; object-position: 34% 40%; }
-.fenycso-elotte { clip-path: inset(0 calc((100 - var(--x)) * 1%) 0 0); }
-/* A sötét oldal: a cső közelében még rávetül egy kis fény. */
-.fenycso-sotet { z-index: -2; background: linear-gradient(to right, rgb(10 10 11 / .93) 0, rgb(10 10 11 / .9) calc(100% - 30vmax), rgb(10 10 11 / .5) 100%); transform: translateX(calc((var(--x) - 100) * 1%)); }
-.fenycso-lampa { position: absolute; inset-block: 0; left: clamp(14px, calc(var(--x) * 1%), calc(100% - 14px)); width: 0; z-index: 0; }
-.fenycso-cso { position: absolute; inset-block: -10px; left: -3px; width: 6px; background: var(--lampa); box-shadow: 0 0 12px 1px rgb(255 246 224 / .55); }
-.fenycso-fogo { position: absolute; left: -23px; top: 30%; width: 46px; height: 92px; display: grid; place-content: center; gap: 7px; padding: 0; background: var(--muhely); border: 2px solid #55595d; border-radius: 9px; cursor: ew-resize; touch-action: none; z-index: 2; }
-.fenycso-fogo span { width: 18px; height: 2px; background: var(--halk); }
-.fenycso-fogo:hover { border-color: var(--halk); }
-.fenycso-sugo { position: absolute; left: 34px; top: calc(30% + 30px); white-space: nowrap; font-size: var(--f16); font-weight: 650; padding: 4px 10px; background: var(--fekete); border-radius: 4px; pointer-events: none; }
-
 /* ---------- Képek ---------- */
 .foto { position: relative; display: block; background: var(--muhely); }
 .foto img { width: 100%; height: 100%; object-fit: cover; }
 .foto-felirat { position: absolute; left: 0; bottom: 0; padding: 6px 14px 7px; background: var(--fekete); font-weight: 700; }
 .kepsor .foto img { max-height: 92vh; }
 .kepsor-par { display: grid; gap: 3px; }
-.kepsor-par .foto { aspect-ratio: 4 / 5; }
-@media (min-width: 700px) { .kepsor-par { grid-template-columns: 1fr 1fr; } .kepsor-par .foto { aspect-ratio: auto; height: min(62vw, 92vh); } }
+/* A képpár mindig teljes egészében látszik: a kép alja, a szőnyeg és az ülés mutatja meg a különbséget. */
+.kepsor-par .foto img { height: auto; max-height: none; }
+@media (min-width: 700px) { .kepsor-par { grid-template-columns: 1fr 1fr; } }
 .helykitolto { display: flex; flex-direction: column; justify-content: flex-end; gap: 8px; min-height: 74vw; padding: 24px var(--m); background: var(--muhely); }
 .helykitolto-cim { font: 800 var(--f44)/1.05 var(--cim); letter-spacing: -.02em; text-wrap: balance; }
 .helykitolto-cim a { text-decoration: none; } .helykitolto-cim a:hover { text-decoration: underline; text-decoration-thickness: 2px; }

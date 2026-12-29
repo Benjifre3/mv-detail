@@ -4,15 +4,16 @@
   "kategoria": "belso",
   "csomag": "premium-deluxe",
   "marka": "mv",
-  "problema": "A képen látszik: poros szélvédő és műszerfal, szennyezett szőnyeg az utasoldalon.",
+  "problema": "Poros szélvédő és műszerfal, szennyezett szőnyeg az utasoldalon.",
   "munka": "",
   "video": null,
   "minta": true,
   "kiemelt": true,
   "sorrend": 0,
   "leirasok": {
-    "elotte-1.jpg": "BMW utastere tisztítás előtt: poros szélvédő és műszerfal, szennyezett szőnyeg",
+    "elotte-1.jpg": "Illusztráció a tisztítás előtti állapotról: foltos világos bőrülés, morzsás, sáros szőnyeg. A koszt utólag tettük a képre",
     "utana-1.jpg": "Ugyanaz a BMW tisztítás után: tiszta műszerfal, világos bőrülés és fekete szőnyeg"
   },
-  "takaras": {}
+  "takaras": {},
+  "illusztracio": ["elotte-1.jpg"]
 }

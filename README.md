@@ -56,7 +56,7 @@ Kitakarás a mappás útnál, a kép szélességéhez és magasságához mért a
 
 **Nyitókép és polírozás.** Lásd [content/tisztulas/OLVASSEL.md](content/tisztulas/OLVASSEL.md). Az autó fotója és a megrajzolt körvonala a `content/nyito-auto` mappában van, a képeket a `npm run tisztulas` készíti.
 
-**Lámpás kép.** Lásd [content/nyitokep/OLVASSEL.md](content/nyitokep/OLVASSEL.md). Most egyetlen fotón siklik végig a fény, mert a mostani oldal két képe nem fedi egymást. Pontosan egyező képpárral a valódi előtte-utána mód is bekapcsolható.
+**Illusztráció az előtte képen.** Ha egy kép nem valódi állapotot mutat (például utólag került rá a kosz), írd be a nevét az `adatok.json` `illusztracio` listájába. A felirata ekkor „Előtte, illusztráció”. A világos BMW-nél most ilyen van. A valódi előtte fotó ugyanott az `eredeti-elotte.jpg`: a cseréhez nevezd át `elotte-1.jpg`-re, vedd ki a nevet a listából, írd át a kép leírását, majd admin, Referenciák, „Mappa beolvasása”.
 
 ## Név, logó, elérhetőség
 
